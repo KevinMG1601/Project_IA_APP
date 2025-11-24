@@ -1,0 +1,132 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Catálogos globales
+    match /permissions/{permissionId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+    }
+
+    match /roles/{roleId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+    }
+
+    // Usuarios globales
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+      // El usuario puede actualizar su propio perfil
+      allow update: if request.auth.uid == userId;
+    }
+
+    // ============================================
+    // NUEVA ESTRUCTURA ANIDADA: IA/app/{subcolecciones}
+    // ============================================
+    
+    // Regla específica para el documento IA/app
+    match /IA/app {
+      allow read, write, create, update, delete: if request.auth != null;
+    }
+
+    // Regla general para todo el documento IA y sus subcolecciones
+    match /IA/{document=**} {
+      allow read, write, create, update, delete: if request.auth != null;
+    }
+
+    // Usuarios en IA/app/users - TODOS LOS PERMISOS
+    match /IA/app/users/{userId} {
+      allow read, write, create, update, delete: if request.auth != null;
+    }
+
+    // Vehículos en IA/app/vehiculos - TODOS LOS PERMISOS
+    match /IA/app/vehiculos/{vehiculoId} {
+      allow read, write, create, update, delete: if request.auth != null;
+    }
+
+    // Viajes en IA/app/viajes - TODOS LOS PERMISOS
+    match /IA/app/viajes/{viajeId} {
+      allow read, write, create, update, delete: if request.auth != null;
+    }
+
+    // Facturas en IA/app/facturas - TODOS LOS PERMISOS
+    match /IA/app/facturas/{facturaId} {
+      allow read, write, create, update, delete: if request.auth != null;
+    }
+
+    // Reportes en IA/app/reports - TODOS LOS PERMISOS
+    match /IA/app/reports/{reportId} {
+      allow read, write, create, update, delete: if request.auth != null;
+    }
+
+    // Metadatos de sedes (colección global)
+    match /sedes/{sedeId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+    }
+
+    // Zonas (colección global)
+    match /zonas/{zonaId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+    }
+
+    // Cargos (colección global)
+    match /cargos/{cargoId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+    }
+
+    // Membresías de usuarios en sedes
+    match /sedes/{sedeId}/usuarios/{userId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+    }
+
+    // Tareas base (plantillas)
+    match /sedes/{sedeId}/tareas_base/{tareaBaseId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // Tareas asignadas
+    match /sedes/{sedeId}/tareas_asignadas/{tareaId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null;
+    }
+
+    // Plan semanal
+    match /sedes/{sedeId}/plan_semanal/{planId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+    }
+
+    // Reportes (opcional)
+    match /sedes/{sedeId}/reportes/{reporteId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+    }
+
+    // Auditoría de permisos (opcional)
+    match /permission_audit/{auditId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+    }
+
+    // Jobs/Procesos batch (opcional)
+    match /jobs/{jobId} {
+      allow read: if request.auth != null;
+      allow write, update, create, delete: if request.auth != null;
+    }
+
+    // Colección temporal para compatibilidad (estructura antigua)
+    match /tasks/{taskId} {
+      allow read, write, update, create, delete: if request.auth != null;
+    }
+
+  }
+}

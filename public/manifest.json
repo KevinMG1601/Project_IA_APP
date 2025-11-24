@@ -1,0 +1,10 @@
+{
+  "name": "app",
+  "short_name": "APP",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#190C05",
+  "theme_color": "#190C05",
+  "description": "App de control de facturas"
+}
